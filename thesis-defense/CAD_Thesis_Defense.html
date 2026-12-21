@@ -451,6 +451,70 @@ html:not(.js) .bar-i,html:not(.js) .hd .bar,html:not(.js) .hd .rule,html:not(.js
 html:not(.js) .draw .dp{stroke-dashoffset:0}
 html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
 
+/* ================= SPEAKER NOTES ================= */
+aside.notes{display:none!important}
+#toast{position:fixed;left:50%;top:22px;transform:translate(-50%,-20px);z-index:400;max-width:min(720px,92vw);padding:14px 22px;border-radius:14px;background:rgba(10,25,50,.94);color:#e0f2fe;font:500 16px/1.5 Inter;border:1px solid rgba(125,211,252,.35);opacity:0;pointer-events:none;transition:.4s var(--ease)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#drawer{position:fixed;left:0;right:0;bottom:0;z-index:250;max-height:42vh;display:flex;flex-direction:column;background:rgba(6,16,32,.96);backdrop-filter:blur(10px);color:#e2e8f0;border-top:2px solid #38bdf8;transform:translateY(105%);transition:transform .45s var(--ease);box-shadow:0 -20px 50px rgba(0,0,0,.5)}
+#drawer.on{transform:none}
+#drawer .dh{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.1);font:600 14px Inter}
+#drawer .dh b{color:#7dd3fc;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+#drawer .dh span{flex:1;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#drawer button,#ps button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#e0f2fe;border-radius:9px;padding:6px 12px;font:600 14px Inter;cursor:pointer}
+#drawer button:hover,#ps button:hover{background:#0e6fb8}
+#drBody{overflow:auto;padding:14px 22px 22px;line-height:1.6;font-family:Inter}
+#drBody p{margin:0 0 .7em}
+
+/* preview frames inside the speaker view */
+body.pv #hud,body.pv #rot,body.pv #prog,body.pv #sweep,body.pv #drawer,body.pv #toast{display:none!important}
+body.pv .slide{transition:none!important}
+body.pv .a{animation:none!important;opacity:1!important}
+body.pv .bar-i,body.pv .hd .bar,body.pv .hd .rule,body.pv .tl-line{transform:none!important;animation:none!important}
+body.pv .draw .dp{animation:none!important;stroke-dashoffset:0!important}
+
+/* speaker view window */
+body.presenter{overflow:hidden;background:#07111f;color:#e2e8f0}
+#ps{position:fixed;inset:0;display:flex;flex-direction:column;font-family:Inter}
+#ps header{display:flex;align-items:center;gap:18px;padding:12px 22px;background:#0b1a2e;border-bottom:1px solid rgba(125,211,252,.18)}
+#ps .brand{font:600 15px Inter;letter-spacing:.16em;text-transform:uppercase;color:#7dd3fc}
+#psSec{color:#94a3b8;font:500 15px Inter;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ps .sp{flex:1}
+#ps .clock{font:500 18px Outfit;color:#94a3b8}
+#ps .timer{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 14px;border-radius:12px;background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.4)}
+#ps .timer b{font:700 28px Outfit;color:#fff;min-width:84px;font-variant-numeric:tabular-nums}
+#ps .cnt{font:700 22px Outfit;color:#38bdf8;min-width:80px;text-align:right}
+#ps main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;padding:20px 22px}
+#ps .ncol{display:flex;flex-direction:column;min-height:0;background:#0b1a2e;border:1px solid rgba(125,211,252,.15);border-radius:16px;padding:20px 26px}
+#ps .ttl{font:600 22px Outfit;color:#7dd3fc;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:12px}
+#ps .nt{flex:1;overflow:auto;line-height:1.6;color:#f1f5f9;outline:none;padding-right:8px}
+#ps .nt p{margin:0 0 .75em}
+#ps.editing .nt{background:rgba(56,189,248,.06);border-radius:10px;box-shadow:inset 0 0 0 2px rgba(56,189,248,.5);padding:10px 14px}
+#ps .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);margin-top:10px}
+#psSaved{color:#86efac;font:500 13px Inter;margin-left:6px}
+#ps .pcol{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+#ps .lbl{flex:none;line-height:1.4;font:600 13px/1.4 Inter;letter-spacing:.14em;text-transform:uppercase;color:#94a3b8;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ps .lbl span{color:#cbd5e1;letter-spacing:0;text-transform:none;font-weight:500}
+#ps .frame{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:2px solid #38bdf8;flex:none}
+#ps .frame.nxt{border-color:rgba(255,255,255,.2);width:78%}
+#ps .frame iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;transform-origin:0 0;pointer-events:none}
+#ps .nav{display:flex;gap:10px;margin-top:8px}
+#ps .nav button{flex:1;padding:14px;font-size:17px}
+#ps .conn{font:500 13px Inter;color:#fca5a5}
+#ps .conn.on{color:#86efac}
+#psPrintAll{display:none}
+@media print{
+  body.presenter{overflow:visible;background:#fff;color:#000}
+  body.presenter #ps{position:static}
+  body.presenter #ps header,body.presenter #ps main{display:none!important}
+  body.presenter #psPrintAll{display:block;font:12pt/1.55 Inter;color:#111}
+  #psPrintAll h1{font:700 18pt Outfit;margin-bottom:14pt}
+  #psPrintAll .pp{break-inside:avoid;margin-bottom:14pt;padding-bottom:10pt;border-bottom:1px solid #ccc}
+  #psPrintAll h2{font:700 13pt Inter;color:#0e6fb8;margin-bottom:6pt}
+  #psPrintAll h2 span{display:inline-block;min-width:28pt;color:#666}
+  #psPrintAll p{margin:0 0 5pt}
+}
+@media (max-width:900px){#ps main{grid-template-columns:1fr}#ps .pcol{display:none}}
+
 </style>
 </head>
 <body>
@@ -478,6 +542,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="t-sup a" data-a="left" style="--d:2.5s">Supervisor: <b>Dr. Husam Algomati</b></div>
     <div class="t-inst a" data-a="up" style="--d:2.8s">Libyan Academy for Postgraduate Studies — Electrical &amp; Computer Engineering, IT Branch</div>
   </div>
+  <aside class="notes"><p>Good morning, honourable committee members, my supervisor Dr. Husam Algomati, and everyone present. My name is Warda Mohamed Shafter, and today I will present my M.Sc. thesis: "A Comprehensive Comparative Performance Analysis of Machine Learning Algorithms for Coronary Artery Disease Prediction Using Clinical Data."</p><p>The thesis asks a simple question with an important twist: not only which algorithm predicts CAD best, but whether the differences we see between algorithms are real — and whether any model is trustworthy enough to support clinical decisions.</p></aside>
 </section>
 
 <!-- 2 OUTLINE -->
@@ -497,6 +562,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       </div>
     </div>
   </div>
+  <aside class="notes"><p>The presentation follows seven parts. I will start with the introduction and a summary of the research, then the research problem, questions and objectives, followed by the proposed solution.</p><p>Next, I review the related literature and the gaps it leaves, and explain the methodology in detail. After that, I present and discuss the results for each research question, and I finish with the conclusions, limitations and future work.</p></aside>
 </section>
 
 <!-- 3 SECTION 1 -->
@@ -508,6 +574,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="sec-desc a" data-a="left" style="--d:1.3s">Clinical background, the role of machine learning and a summary of the research.</div>
     <div class="sec-dots a" data-a="fade" style="--d:1.6s"></div>
   </div>
+  <aside class="notes"><p>Let me begin with the clinical background and a short summary of the research.</p></aside>
 </section>
 
 <!-- 4 RESEARCH SUMMARY -->
@@ -547,6 +614,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       </div></div>
     </div>
   </div>
+  <aside class="notes"><p>This slide summarises the whole thesis. I used the Z-Alizadeh Sani dataset: 303 patients and 54 clinical features. I compared four algorithms — Logistic Regression, Random Forest, XGBoost and LightGBM — under nested repeated stratified cross-validation, which gives 50 outer evaluations per model.</p><p>All four reached a ROC-AUC between 0.915 and 0.926, and the differences between them were not statistically significant. SHAP was used for explainability.</p><p>The main clinical limitation is a negative predictive value of only 0.67 to 0.70, which means the models cannot be used to rule out CAD.</p></aside>
 </section>
 
 <!-- 5 CLINICAL BACKGROUND -->
@@ -587,6 +655,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div class="figcap a" data-a="fade" style="--d:3s">Figure 2.1. Diagnostic pathway for suspected CAD.</div>
     </div>
   </div>
+  <aside class="notes"><p>Coronary artery disease is a major global health burden. Invasive coronary angiography is the reference standard, but it carries risks and costs, and some referred patients turn out to have no significant obstruction.</p><p>The figure shows the diagnostic pathway. A patient with suspected CAD has a history, examination, resting ECG and laboratory tests. The clinician then estimates the pre-test probability, and depending on it the patient receives no further testing, non-invasive imaging, or invasive angiography.</p><p>The models in this thesis are intended to support exactly that pre-test probability step — the box highlighted in red — using data that are already collected before angiography.</p></aside>
 </section>
 
 <!-- 6 SECTION 2 -->
@@ -598,6 +667,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="sec-desc a" data-a="left" style="--d:1.3s">The clinical need, the evaluation problem, the research questions and the objectives.</div>
     <div class="sec-dots a" data-a="fade" style="--d:1.6s"></div>
   </div>
+  <aside class="notes"><p>Now, the research problem.</p></aside>
 </section>
 
 <!-- 7 RESEARCH PROBLEM -->
@@ -624,6 +694,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="tag a" data-a="blur" style="--d:1.9s"><span>Beyond Predictive Performance: Reliability and Trustworthiness</span></div>
   </div>
+  <aside class="notes"><p>The problem has three parts. First, the clinical need: angiography is definitive but invasive and costly, many referrals reveal non-obstructive disease, and the routine clinical data collected before angiography are under-used.</p><p>Second, the evaluation problem: many published studies tune and test on the same data, oversample before splitting, or rely on a single split, small samples and AUC alone — all of which inflate the results.</p><p>Third, the consequence: it is unclear whether ensemble methods really beat Logistic Regression, and whether any model is ready for triage.</p><p>So the research problem is: which algorithm predicts CAD best, are the reported differences real or artefacts of evaluation, and is any model trustworthy for triage before angiography? In short, the focus goes beyond predictive performance to reliability and trustworthiness.</p></aside>
 </section>
 
 <!-- 8 RESEARCH QUESTIONS -->
@@ -634,6 +705,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="rq"><div class="id">RQ2</div><div><p>How do the validation strategy (repeated stratified cross-validation vs a single split) and the choice of evaluation metrics affect the reliability of performance estimates and the ranking of models?</p><div class="mot"><b>Motivation:</b> an unstable protocol cannot settle RQ1.</div></div></div>
     <div class="rq"><div class="id">RQ3</div><div><p>(a) To what extent does SHAP-based explainable AI improve model interpretability?<br>(b) What are the potential and the limits of the models as clinical decision support before angiography?</p><div class="mot"><b>Motivation:</b> clinicians need transparency and clinical utility, not just accuracy.</div></div></div>
   </div>
+  <aside class="notes"><p>From this problem I derived three research questions.</p><p>RQ1 compares the four algorithms and asks how hyperparameter optimisation affects their performance and stability — because the literature disagrees on whether ensembles beat Logistic Regression.</p><p>RQ2 asks how the validation strategy — repeated cross-validation versus a single split — and the choice of metrics affect the reliability of the estimates and the ranking of the models. An unstable protocol cannot answer RQ1.</p><p>RQ3 has two parts: how much SHAP improves interpretability, and what the potential and the limits of these models are as decision support before angiography.</p></aside>
 </section>
 
 <!-- 9 OBJECTIVES -->
@@ -647,6 +719,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="obj" style="--c:#0e6fb8"><i></i><span class="on">05</span><p>Interpret model predictions using SHAP.</p></div>
     <div class="obj" style="--c:#13b5a2"><i></i><span class="on">06</span><p>Assess clinical utility and limitations.</p></div>
   </div>
+  <aside class="notes"><p>To answer these questions, I set six objectives: develop four machine learning models; compare them fairly; investigate the effect of hyperparameter tuning; evaluate reliability and statistical significance; interpret the predictions with SHAP; and assess clinical utility and limitations.</p></aside>
 </section>
 
 <!-- 10 PROPOSED SOLUTION -->
@@ -662,6 +735,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div class="card" style="--c:#0ea5b7"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 4 12 3-9 2 3h5"/></svg></div><div><h4>Clinical assessment</h4><p>Calibration, DCA and operating points</p></div></div>
     </div>
   </div>
+  <aside class="notes"><p>The proposed solution is one identical, leakage-free evaluation protocol applied to every model.</p><p>Four algorithms are developed and compared under the same protocol. Validation uses nested repeated stratified cross-validation. Differences are tested with a corrected resampled t-test, Holm adjustment and bootstrap intervals. Explainability comes from SHAP and the Logistic Regression coefficients. And clinical value is assessed through calibration, decision-curve analysis and operating points.</p></aside>
 </section>
 
 <!-- 11 SECTION 4 -->
@@ -673,6 +747,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="sec-desc a" data-a="left" style="--d:1.5s">Recent studies, how they were evaluated, and the gaps this thesis addresses.</div>
     <div class="sec-dots a" data-a="fade" style="--d:1.8s"></div>
   </div>
+  <aside class="notes"><p>Next, I will position this work within the related literature.</p></aside>
 </section>
 
 <!-- 12 RELATED WORK -->
@@ -697,6 +772,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div style="font:500 26px/1.4 Inter">The same dataset under the <b style="color:#0e6fb8">most rigorous evaluation protocol</b> documented for this dataset to date.</div>
     </div>
   </div>
+  <aside class="notes"><p>I classified recent work from 2024 to 2026 by its role.</p><p>Group A are studies on the same dataset. Zhang et al. found Logistic Regression best — the same direction as our results. Tasmurzayev et al. used SMOTE oversampling, the practice we deliberately avoid. Elemam et al. is the closest explainable-AI precedent, and Aswani et al. proposed a leakage-aware ensemble framework, our direct point of comparison for rigour.</p><p>Group B are methodological precedents. Gedik used nested cross-validation with calibration and decision curves on different data, and Kilim showed that duplicate clinical profiles inflate results — our audit found no duplicates.</p><p>Our position: the same dataset, under the most rigorous evaluation protocol documented for it to date.</p></aside>
 </section>
 
 <!-- 13 COMPARISON TABLE 2.5 -->
@@ -719,6 +795,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="figcap a" data-a="fade" style="--d:1.4s">Table 2.5. Comparison of this thesis with the studies on the Z-Alizadeh Sani dataset (NR = not reported).</div>
   </div>
+  <aside class="notes"><p>This table, Table 2.5 of the thesis, compares the studies on the Z-Alizadeh Sani dataset across five dimensions.</p><p>Most studies did not report their validation details, only one tested the differences between models, few assessed calibration, and none used decision-curve analysis.</p><p>The last row is this thesis: four algorithms; nested repeated stratified CV with five folds and ten repeats; a corrected t-test with Holm and bootstrap; calibration, recalibration and DCA with bootstrap intervals; and SHAP plus Logistic Regression coefficients.</p></aside>
 </section>
 
 <!-- 14 GAPS -->
@@ -730,6 +807,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="gap"><div class="n">03</div><div class="p">Superiority claims rest on small samples, one random split and AUC alone.</div><svg class="draw" viewBox="0 0 120 30"><path class="dp" pathLength="1" marker-end="url(#ahb)" d="M0 15H112" style="--d:1.6s;--t:.6s"/></svg><div class="s">Four algorithms × 50 identical test folds; corrected resampled t-test with Holm; patient-level bootstrap CIs.<small>Wang et al. 2026 · Zantvoort et al. 2024 · Nayebirad 2025</small></div></div>
     <div class="gap"><div class="n">04</div><div class="p">Clinical usefulness is rarely assessed beyond discrimination.</div><svg class="draw" viewBox="0 0 120 30"><path class="dp" pathLength="1" marker-end="url(#ahb)" d="M0 15H112" style="--d:1.95s;--t:.6s"/></svg><div class="s">Calibration, decision-curve analysis, operating points per 100 patients, and a simple clinical baseline.<small>Van Calster 2019 · Vickers &amp; Elkin 2006 · Riley 2024</small></div></div>
   </div>
+  <aside class="notes"><p>Each gap in the literature became a design decision.</p><p>One: estimates are inflated by tuning and testing on the same data — so I used nested CV, where the inner loop selects hyperparameters that the outer test fold never sees.</p><p>Two: resampling before splitting and duplicate records leak information — so there is no resampling at all, every learning step stays inside the training folds, and a duplicate audit checked the file.</p><p>Three: superiority claims rest on one split and AUC alone — so all four algorithms are tested on the same fifty folds, with a corrected t-test, Holm adjustment and patient-level bootstrap intervals.</p><p>Four: clinical usefulness is rarely assessed — so I added calibration, decision-curve analysis, operating points per 100 patients and a simple clinical baseline.</p></aside>
 </section>
 
 <!-- 15 SECTION 5 -->
@@ -741,6 +819,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="sec-desc a" data-a="left" style="--d:1.1s">Dataset, preprocessing, models, nested validation and evaluation metrics.</div>
     <div class="sec-dots a" data-a="fade" style="--d:1.4s"></div>
   </div>
+  <aside class="notes"><p>I will now explain the methodology.</p></aside>
 </section>
 
 <!-- 16 FRAMEWORK -->
@@ -773,6 +852,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="figcap a" data-a="fade" style="--d:2.9s">Figure 3.1. Methodological workflow (dashed box: supplementary analyses).</div>
   </div>
+  <aside class="notes"><p>This is the overall workflow. It starts with the data source — 303 patients and 56 columns — followed by a data audit for the target, leakage, duplicates, and constant or missing columns. Each model has its own pipeline of preprocessing, class weights and estimator.</p><p>The core is step four: nested repeated stratified cross-validation, with 5 outer folds times 10 repeats, an inner 5-fold search, four algorithms each in a baseline and a tuned form, and a Youden threshold learned inside the training folds.</p><p>The out-of-fold predictions use the same folds for all models, which allows paired comparisons. They feed four analyses: the primary analysis, explainability, the supplementary clinical analyses in the dashed box, and the diagnostics. Finally, everything is interpreted against the three research questions.</p></aside>
 </section>
 
 <!-- 17 DATASET -->
@@ -800,6 +880,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <p style="margin-top:16px;font-weight:600">The ≈ 2.5 : 1 imbalance is handled by <b style="color:#0e6fb8">tuned class weighting inside the folds</b> — never by resampling.</p>
     </div>
   </div>
+  <aside class="notes"><p>The dataset is Z-Alizadeh Sani, UCI dataset 412, with 303 referred patients and 56 columns. The outcome comes from angiography: CAD if any artery shows at least 50% narrowing. Because these are referred patients, the conclusions concern triage among referred patients, not general screening.</p><p>I verified the file against its source: all 303 by 56 cells are identical to the official UCI archive; there are no vessel-specific columns that would leak the target; and there are no duplicates and no missing values.</p><p>The classes are 216 CAD and 87 normal — about 2.5 to 1 — and this imbalance is handled by tuned class weighting inside the folds, never by resampling.</p></aside>
 </section>
 
 <!-- 18 WHY DATASET -->
@@ -822,6 +903,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div style="font:500 24px/1.45 Inter">Among the public datasets we reviewed, only Z-Alizadeh Sani meets all five requirements — so it is the main dataset, and Cleveland serves as an exploratory probe only. Sample-size appraisal (Steyerberg et al., 2026): <b>≈ 1,150 patients</b> would be required for 54 candidate parameters — the study is positioned accordingly as an <b style="color:#0e6fb8">evaluation framework</b>.</div>
     </div>
   </div>
+  <aside class="notes"><p>Why this dataset? Our question has five requirements: an angiography-confirmed label; broad clinical variables available before angiography; symptoms, ECG, laboratory and echocardiography data; verifiable provenance; and a clean file.</p><p>Z-Alizadeh Sani meets all five. The popular Cleveland dataset meets only the first: it has 13 predictors, no echocardiography, uncertain attribute descriptions and missing values, so it served only as an exploratory probe.</p><p>I should also note that a sample-size appraisal suggests about 1,150 patients would be needed for 54 candidate parameters, so this study is positioned as an evaluation framework rather than a ready-to-deploy model.</p></aside>
 </section>
 
 <!-- 19 VARIABLE GROUPS -->
@@ -840,6 +922,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="figcap a" data-a="fade" style="--d:1.4s">Table 2.1. Groups of variables of the Z-Alizadeh Sani dataset used in this thesis (54 variables).</div>
   </div>
+  <aside class="notes"><p>The 54 variables fall into five clinical groups: 17 demographic and history variables, 13 symptoms and examination findings, 7 resting ECG findings, 14 laboratory tests, and 3 echocardiography variables.</p><p>All of them are available before angiography, which is what makes the triage use-case possible.</p></aside>
 </section>
 
 <!-- 20 PREPROCESSING -->
@@ -858,6 +941,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="ruleq a" data-a="left" style="--d:1.6s"><b>The rule:</b> anything that learns from the data is learned on the training folds only. The test fold influences nothing.</div>
   </div>
+  <aside class="notes"><p>The preprocessing rule is simple: every learning step stays in the training folds.</p><p>First, I checked the data — shape, types, missing values, duplicates and identity with the official file. Second, scaling and encoding are fitted on the training part of each fold only. Third, I kept all 54 features, because with 303 patients feature selection would mainly add noise.</p><p>I did not use SMOTE: it changes the disease rate the model sees and makes the probabilities less trustworthy, and when done before cross-validation it inflated AUC by up to 0.34 in one study. Instead, the class weight is tuned like any other hyperparameter. The test fold influences nothing.</p></aside>
 </section>
 
 <!-- 21 FOUR ALGORITHMS -->
@@ -876,6 +960,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div class="card glow a" data-a="up" style="--d:1.3s"><div class="lab">Reproducible</div><p style="font:500 25px/1.5 Inter">Fixed random seed (<b>42</b>).</p><p style="font:500 25px/1.5 Inter;margin-top:12px">An independent re-implementation of Logistic Regression gave the same AUC (<b style="color:#0e6fb8">0.918</b>).</p></div>
     </div>
   </div>
+  <aside class="notes"><p>I compared four algorithms. Logistic Regression is the simple linear model and the standard clinical benchmark. Random Forest combines many decision trees voting together. XGBoost builds trees one after another, each correcting the previous errors, and LightGBM is a faster variant of the same idea.</p><p>Each algorithm has two versions: a baseline with default settings and a tuned version found by a search. Comparing them shows what tuning really adds. All eight versions are tested on the same 50 test sets.</p><p>The work is reproducible with a fixed seed of 42, and an independent re-implementation of Logistic Regression gave the same AUC of 0.918.</p></aside>
 </section>
 
 <!-- 22 CHARACTERISTICS -->
@@ -893,6 +978,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="figcap a" data-a="fade" style="--d:1.3s">Table 2.2. Characteristics of the four algorithms compared in this thesis.</div>
   </div>
+  <aside class="notes"><p>This table summarises the characteristics of the four algorithms. The key point for a small clinical dataset is the trade-off.</p><p>Logistic Regression is interpretable, stable with few observations and usually well calibrated, but it cannot capture interactions unless they are specified. The tree ensembles capture non-linearity and interactions, but they have many hyperparameters, can overfit small samples, and Random Forest probabilities are often poorly calibrated.</p></aside>
 </section>
 
 <!-- 23 NESTED CV FLOW -->
@@ -918,6 +1004,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div class="card a" data-a="up" style="--d:2.2s"><div class="lab">How we compare</div><ul class="bl"><li>Differences tested with a corrected t-test and Holm adjustment.</li><li>Bootstrap 95% intervals; a permutation test (<b>p = 0.005</b>) shows the signal is real, not leakage.</li></ul></div>
     </div>
   </div>
+  <aside class="notes"><p>This is the heart of the method. In the outer loop, the data are split into five folds, repeated ten times, which gives fifty test sets per model.</p><p>In each iteration, about 242 patients form the training part. Inside it, an inner five-fold cross-validation chooses the best settings — it never sees the test fold. The model is then refitted on the whole training part, and the decision threshold is chosen by Youden's J. Finally, the test fold of about 60 patients is scored once, and no decision depends on it.</p><p>This design prevents inflated results, and fifty tests are far more stable than one split of about 61 patients. Differences are tested with a corrected t-test and Holm adjustment, and a permutation test with p equal to 0.005 confirms that the signal is real, not leakage.</p></aside>
 </section>
 
 <!-- 24 NESTED CV FIGURE + TABLE -->
@@ -947,6 +1034,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div class="figcap a" data-a="fade" style="--d:1.6s">Table 3.6. Parameters of the evaluation design.</div>
     </div>
   </div>
+  <aside class="notes"><p>Here are the original thesis figure and the exact parameters.</p><p>Logistic Regression used a grid search over 90 settings — 22,500 inner fits. The three tree models used a random search with 60 draws each — 15,000 inner fits per model.</p><p>In total, eight configurations were evaluated, with class-weight optimisation, two thresholds — the default 0.5 and the Youden threshold — and a fixed seed with a single worker for full reproducibility.</p></aside>
 </section>
 
 <!-- 25 METRICS -->
@@ -968,6 +1056,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="figcap a" data-a="fade" style="--d:1.4s">Table 3.8. Evaluation metrics and their role in the study.</div>
   </div>
+  <aside class="notes"><p>I reported eight metrics. Accuracy, precision, recall, specificity and F1 are reported at both the 0.5 threshold and the learned threshold.</p><p>ROC-AUC is the primary comparison metric and the tuning criterion, because it measures ranking ability independently of the threshold. PR-AUC measures the ranking of positives, and the Brier score — where lower is better — measures the accuracy of the predicted probabilities.</p></aside>
 </section>
 
 <!-- 26 SECTION 6 -->
@@ -979,6 +1068,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="sec-desc a" data-a="left" style="--d:1.3s">Key results for RQ1, RQ2 and RQ3 — performance, reliability, explainability and clinical utility.</div>
     <div class="sec-dots a" data-a="fade" style="--d:1.6s"></div>
   </div>
+  <aside class="notes"><p>Now let me present the results and discuss them, question by question.</p></aside>
 </section>
 
 <!-- 27 PERFORMANCE -->
@@ -1002,6 +1092,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="a" data-a="fade" style="--d:1.4s;font:500 18px Inter;color:#64748b;margin:12px 0 10px">Green: best numerical mean (not statistical significance). Higher is better except Brier score.</div>
     <div class="callout a" data-a="zoom" style="--d:1.7s;padding:16px 30px 16px 34px"><div style="font:600 28px Inter;color:#0f1f38">ROC-AUC: <b style="color:#0e6fb8"><span class="count" data-to="0.915" data-dec="3" data-delay="1.8">0</span>–<span class="count" data-to="0.926" data-dec="3" data-delay="1.8">0</span></b> &nbsp;|&nbsp; No model leads across all metrics.</div></div>
   </div>
+  <aside class="notes"><p>For RQ1, this table shows the mean and standard deviation over the fifty outer folds at threshold 0.5. Green marks the best numerical mean — not statistical significance.</p><p>Logistic Regression had the highest ROC-AUC, 0.926, as well as the best precision, specificity and PR-AUC. Random Forest had the best sensitivity, and XGBoost the best accuracy and F1.</p><p>The key message: ROC-AUC ranged only from 0.915 to 0.926, and no model leads across all metrics.</p></aside>
 </section>
 
 <!-- 28 STATISTICAL COMPARISON -->
@@ -1028,6 +1119,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="a" data-a="fade" style="--d:2.2s;font:700 22px Inter;color:#0f1f38">All six intervals include zero. Holm-adjusted p = 1.000 for all six comparisons.</div>
     <div class="callout a" data-a="zoom" style="--d:2.5s;padding:16px 30px 16px 34px"><div style="font:700 27px Inter;color:#0f1f38">No significant ROC-AUC differences or tuning gains; this does <span style="color:#e5484d">not</span> establish equivalence.</div></div>
   </div>
+  <aside class="notes"><p>Are these differences real? The forest plot shows the pairwise differences in pooled ROC-AUC, with patient-level bootstrap 95% confidence intervals. All six intervals include zero, and after Holm adjustment p equals 1.0 for all six comparisons.</p><p>On the right, tuning improved AUC by only 0.002 to 0.0125, and none of these gains was significant — Holm-adjusted p of at least 0.688.</p><p>I want to be careful here: no significant difference does not establish equivalence.</p></aside>
 </section>
 
 <!-- 29 VALIDATION STRATEGY -->
@@ -1052,6 +1144,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <p style="font:700 28px/1.4 Inter;color:#0f1f38;margin-top:28px">Single-split AUC range: up to <span style="color:#e5484d"><span class="count" data-to="0.1899" data-dec="4" data-delay="1.2">0</span></span> (XGBoost).</p>
     </div>
   </div>
+  <aside class="notes"><p>For RQ2, I compared the variability of ROC-AUC under a single 80/20 split, repeated 30 times, with repeated cross-validation.</p><p>The orange bars show that single-split standard deviations were 3.6 to 7.8 times higher, and a single split could change the AUC by up to 0.19 for XGBoost — enough to reverse a conclusion.</p><p>Rankings also depend on the metric: tuned Logistic Regression was first in ROC-AUC but fifth in accuracy. One caution: the two comparisons use different aggregation levels, so lower variability does not by itself prove lower bias.</p></aside>
 </section>
 
 <!-- 30 COMPARISON WITH PREVIOUS -->
@@ -1075,6 +1168,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="figcap a" data-a="fade" style="--d:1.5s">Table 4.8. Results reported for the algorithms in earlier studies and in this thesis.</div>
   </div>
+  <aside class="notes"><p>Compared with earlier studies, some report very high results — an accuracy of 93.85%, an AUROC of 0.981, or an AUC close to 0.99 — but usually with a single split, with SMOTE, or without stating the validation scheme or testing differences.</p><p>Our AUCs of 0.915 to 0.926 are more modest, but they come from a nested, leakage-controlled protocol averaged over fifty folds, and they agree with studies that found Logistic Regression to perform best, for example after removing duplicate profiles.</p></aside>
 </section>
 
 <!-- 31 EXPLAINABILITY -->
@@ -1106,6 +1200,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="callout a" data-a="zoom" style="--d:2s;padding:18px 30px 18px 34px"><div style="font:500 26px Inter;color:#0f1f38"><b style="color:#0e6fb8">Verdict:</b> a triage aid for referred patients, not a replacement for angiography. No external validation yet.</div></div>
   </div>
+  <aside class="notes"><p>For RQ3(a), SHAP shows what the models rely on. For Random Forest, typical chest pain was by far the most important variable, followed by age, atypical chest pain, regional wall motion abnormality, ejection fraction and fasting blood sugar. The tree models agreed on the top variables, with a Spearman correlation of 0.83 to 0.90. These make clinical sense — but they are associations, not causes.</p><p>Clinically, at the learned threshold the models reach 83 to 86% sensitivity with 81 to 85% specificity, they add 0.04 to 0.05 AUC over a simple clinical model, and they beat "treat everyone" at thresholds between 0.3 and 0.7.</p><p>The verdict: a triage aid for referred patients, not a replacement for angiography, and not yet externally validated.</p></aside>
 </section>
 
 <!-- 32 CALIBRATION & DCA -->
@@ -1130,6 +1225,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div class="figcap a" data-a="fade" style="--d:1.2s">Figure 4.9. Decision curves of the four models (raw and recalibrated).</div>
     </div>
   </div>
+  <aside class="notes"><p>On calibration, recalibration reduced the Random Forest Brier score from 0.1348 to 0.1076, and the mean predicted probabilities approached the observed prevalence of 71.29%, although the improvement varied across models.</p><p>The decision curves show the net benefit. With the raw scores, Random Forest drops at high thresholds; after recalibration, the four models are similar. In this exploratory analysis, the net benefit was above refer-all at thresholds from 0.3 to 0.7, and the bootstrap intervals for the differences exclude zero in that range.</p></aside>
 </section>
 
 <!-- 33 CLINICAL PERFORMANCE -->
@@ -1152,6 +1248,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
       <div class="card a" data-a="up" style="--d:1.5s;border-top:5px solid #e5484d"><div class="lab" style="color:#e5484d">Target sensitivity 0.95</div><p style="font:600 25px/1.45 Inter">NPV remains 0.818–0.834. <b>CAD cannot be ruled out by these models alone.</b></p></div>
     </div>
   </div>
+  <aside class="notes"><p>This table translates performance into 100 referred patients at the learned threshold. Logistic Regression, for example, misses about 12 CAD patients per 100 and produces about 4 unnecessary positives.</p><p>The critical number is the NPV: only 0.67 to 0.70 — roughly one in three negative predictions is actually CAD. Even when the threshold targets a sensitivity of 0.95, the NPV stays at 0.82 to 0.83.</p><p>Therefore, CAD cannot be ruled out by these models alone. This is the main clinical limitation.</p></aside>
 </section>
 
 <!-- 34 SUMMARY TABLE -->
@@ -1169,6 +1266,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     </div>
     <div class="figcap a" data-a="fade" style="--d:1.6s">Table 4.28. Summary of the findings by research question.</div>
   </div>
+  <aside class="notes"><p>This table summarises the findings and the strength of the evidence for each question.</p><p>RQ1: AUC 0.915 to 0.926 with no significant differences, with limited power to exclude differences of 0.02 to 0.03. RQ2: single splits are 3.6 to 7.8 times more variable, and rankings change with the metric. RQ3(a): typical chest pain leads — associations, not causation. RQ3(b): useful sensitivity and net benefit, but a limited NPV, a single centre and no external validation, so these results are exploratory.</p></aside>
 </section>
 
 <!-- 35 SECTION 7 -->
@@ -1180,6 +1278,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="sec-desc a" data-a="left" style="--d:1.5s">What the evidence supports, its limits, and where the work goes next.</div>
     <div class="sec-dots a" data-a="fade" style="--d:1.8s"></div>
   </div>
+  <aside class="notes"><p>Finally, the conclusions and future work.</p></aside>
 </section>
 
 <!-- 36 CONCLUSIONS -->
@@ -1191,6 +1290,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="cc a" data-a="left" style="--d:1s"><h3>RQ3 · Explainability and clinical potential</h3><p>Typical chest pain led the tree models; SHAP associations are not causal. LR and RF improved discrimination over the clinical baseline. NPV 0.67–0.70 limits rule-out use.</p></div>
     <div class="verdict a" data-a="zoom" style="--d:1.4s">Clinical support, not a substitute for angiography. With n = 303, AUC differences of 0.02–0.03 cannot be excluded.</div>
   </div>
+  <aside class="notes"><p>To conclude. For RQ1, the four algorithms reached ROC-AUC 0.915 to 0.926, with no significant pairwise or tuning differences: the more complex ensembles did not outperform Logistic Regression, although equivalence is not established.</p><p>For RQ2, a single split can change the AUC by up to 0.19, and rankings change with the metric, so a unified, leakage-controlled protocol is essential for a fair comparison.</p><p>For RQ3, typical chest pain led the models, and Logistic Regression and Random Forest improved discrimination over a clinical baseline, but an NPV of 0.67 to 0.70 limits rule-out use.</p><p>The overall message: these models are clinical support, not a substitute for angiography.</p></aside>
 </section>
 
 <!-- 37 LIMITATIONS & FUTURE -->
@@ -1202,6 +1302,7 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="fut"><span class="ix">03</span><h3>Clinical evaluation</h3><p>Compare with guideline-based estimates and prospectively assess referral decisions and atypical presentations.</p></div>
     <div class="fut"><span class="ix">04</span><h3>Additional data</h3><p>Evaluate incremental value of imaging or signal-derived markers over the clinical baseline.</p></div>
   </div>
+  <aside class="notes"><p>The work has limitations, and they define the future work.</p><p>First, external validation: the data come from a single centre, so larger multicentre cohorts with harmonised variables are needed. Second, methodological extensions: assessing smaller performance differences, calibration uncertainty and feature-selection strategies under nested validation. Third, clinical evaluation: comparison with guideline-based estimates and a prospective assessment of referral decisions. Fourth, additional data: testing the incremental value of imaging or signal-derived markers over the clinical baseline.</p></aside>
 </section>
 
 <!-- 38 THANK YOU -->
@@ -1212,20 +1313,25 @@ html:not(.js) #hud,html:not(.js) #sweep,html:not(.js) #prog{display:none}
     <div class="ty-line a" data-a="mask" style="--d:1.2s">for your time and attention</div>
     <div class="ty-name a" data-a="up" style="--d:1.6s"><span>Eng. Warda Mohamed Shafter</span><span>Supervisor: Dr. Husam Algomati</span></div>
   </div>
+  <aside class="notes"><p>Thank you very much for your time and attention. I would like to thank my supervisor, Dr. Husam Algomati, and the honourable committee members. I am now happy to answer your questions.</p></aside>
 </section>
 
 <div id="sweep"></div>
 <div id="prog"></div>
 </div>
 
-<div id="hud"><button id="bPrev" title="Previous (←)">‹</button><div class="cnt" id="cnt">1 / 38</div><button id="bNext" title="Next (→)">›</button><button id="bOv" title="Overview (O)">▦</button><button id="bFs" title="Fullscreen (F)">⛶</button><button id="bHelp" title="Help (?)">?</button></div>
+<div id="hud"><button id="bPrev" title="Previous (←)">‹</button><div class="cnt" id="cnt">1 / 38</div><button id="bNext" title="Next (→)">›</button><button id="bNotes" title="Speaker notes on this screen (N)">✎</button><button id="bSpk" title="Speaker view in a new window (S)">▣</button><button id="bOv" title="Overview (O)">▦</button><button id="bFs" title="Fullscreen (F)">⛶</button><button id="bHelp" title="Help (?)">?</button></div>
 <div id="rot"><div><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M2 12a10 10 0 0 0 4 8M22 12a10 10 0 0 0-4-8M20 2v3h-3"/></svg><p>Rotate your phone for the best view</p><small>Tap to continue anyway</small></div></div>
+<div id="drawer"><div class="dh"><b>Speaker notes</b><span id="drN"></span><button id="drMinus">A−</button><button id="drPlus">A+</button><button id="drClose">✕</button></div><div id="drBody"></div></div>
+<div id="toast"></div>
 <div id="jump"></div>
 <div id="blk"></div>
 <div id="help"><div class="in"><h3>Presenter controls</h3>
 <div><kbd>→</kbd><kbd>Space</kbd><kbd>PgDn</kbd> Next slide</div>
 <div><kbd>←</kbd><kbd>PgUp</kbd> Previous slide</div>
 <div><kbd>F</kbd> Fullscreen &nbsp; <kbd>O</kbd> Overview of all slides</div>
+<div><kbd>S</kbd> Speaker view (script, timer, next slide) in a new window</div>
+<div><kbd>N</kbd> Show / hide the script on this screen (rehearsal)</div>
 <div><kbd>B</kbd> Black screen &nbsp; <kbd>Home</kbd><kbd>End</kbd> First / last</div>
 <div><kbd>12</kbd> + <kbd>Enter</kbd> Jump to slide 12</div>
 <div><kbd>Ctrl</kbd>+<kbd>P</kbd> Print / save as PDF (all slides)</div>
@@ -1239,6 +1345,116 @@ const slides = [...deck.querySelectorAll('.slide')];
 const N = slides.length;
 const FOOT = 'Eng. Warda Shafter<i></i>M.Sc. Thesis Defence<i></i>ML for CAD Prediction';
 let cur = -1, scale = 1, overview = false;
+const MODE = location.hash === '#presenter' ? 'presenter' : /^#pv\d+$/.test(location.hash) ? 'pv' : 'main';
+const BASE = location.href.split('#')[0];
+const titleOf = s => {
+  const h = s.querySelector('.hd h2, .sec-title, .t-main, .ty-big');
+  const k = s.querySelector('.kick, .sec-kick, .ty-q');
+  const tx = e => { const c = e.cloneNode(true); c.querySelectorAll('br').forEach(b => b.replaceWith(' ')); return c.textContent; };
+  const t = (h ? tx(h) : (k ? tx(k) : '')).replace(/\s+/g, ' ').trim();
+  return t || (k ? k.textContent.trim() : '');
+};
+const notesOf = i => { let v = null; try { v = localStorage.getItem('cadNote' + i); } catch (e) {} return v !== null ? v : (slides[i].querySelector('aside.notes')?.innerHTML || ''); };
+if (MODE === 'presenter') { presenter(); return; }
+if (MODE === 'pv') document.body.classList.add('pv', 'lite');
+
+/* ---------- speaker view (opened in its own window with #presenter) ---------- */
+function presenter() {
+  document.title = 'Speaker view — ' + document.title;
+  document.body.className = 'presenter';
+  deck.style.display = 'none';
+  ['hud', 'rot', 'help', 'jump', 'blk', 'drawer', 'toast'].forEach(id => { const e = document.getElementById(id); if (e) e.remove(); });
+  const ui = document.createElement('div');
+  ui.id = 'ps';
+  ui.innerHTML = `
+  <header><b class="brand">Speaker view</b><span id="psSec"></span><span class="sp"></span>
+    <span class="clock" id="psClock"></span>
+    <span class="timer"><b id="psTime">00:00</b><button id="psStart" title="Start / pause">▶</button><button id="psReset" title="Reset">↺</button></span>
+    <span class="cnt" id="psCount"></span></header>
+  <main>
+    <section class="ncol">
+      <div class="ttl" id="psTitle"></div>
+      <div class="nt" id="psNotes"></div>
+      <div class="tools"><button id="psMinus">A−</button><button id="psPlus">A+</button><button id="psEdit">Edit script</button><button id="psRestore">Restore original</button><button id="psPrint">Print full script</button><span id="psSaved"></span></div>
+    </section>
+    <aside class="pcol">
+      <div class="lbl">Now on screen</div><div class="frame"><iframe id="fCur" tabindex="-1"></iframe></div>
+      <div class="lbl">Next <span id="psNextT"></span></div><div class="frame nxt"><iframe id="fNext" tabindex="-1"></iframe></div>
+      <div class="nav"><button id="psPrev">‹ Previous</button><button id="psNext">Next ›</button></div>
+      <div class="conn" id="psConn"></div>
+    </aside>
+  </main>
+  <div id="psPrintAll"></div>`;
+  document.body.appendChild(ui);
+  const $ = id => document.getElementById(id);
+  const main = window.opener && !window.opener.closed ? window.opener : null;
+  let n = 0, edit = false, fs = 26;
+  try { fs = +localStorage.getItem('cadNoteFs') || 26; } catch (e) {}
+  const nt = $('psNotes'); nt.style.fontSize = fs + 'px';
+  const fCur = $('fCur'), fNext = $('fNext');
+  fCur.src = BASE + '#pv1'; fNext.src = BASE + '#pv2';
+  const frames = [...ui.querySelectorAll('.frame')];
+  const ro = new ResizeObserver(() => frames.forEach(f => { f.firstElementChild.style.transform = `scale(${f.clientWidth / 1920})`; }));
+  frames.forEach(f => ro.observe(f));
+  const pv = (fr, k) => { try { fr.contentWindow.postMessage({ cad: 'pv', n: k }, '*'); } catch (e) {} };
+  function render(k) {
+    n = Math.max(0, Math.min(N - 1, k));
+    const s = slides[n];
+    $('psCount').textContent = `${n + 1} / ${N}`;
+    $('psTitle').textContent = titleOf(s);
+    const sec = s.dataset.sec;
+    const secT = sec && +sec > 0 ? titleOf(document.querySelector(`.slide.section[data-sec="${sec}"]`) || s) : 'Opening';
+    $('psSec').textContent = (sec && +sec > 0 ? `Section ${sec} · ` : '') + secT;
+    if (!edit) nt.innerHTML = notesOf(n);
+    nt.scrollTop = 0;
+    $('psNextT').textContent = n < N - 1 ? '· ' + titleOf(slides[n + 1]) : '· end of presentation';
+    pv(fCur, n); pv(fNext, Math.min(N - 1, n + 1));
+    fNext.parentElement.style.opacity = n < N - 1 ? 1 : .25;
+    if (!t0 && !paused && n > 0) startT();
+  }
+  const send = k => { if (edit) saveEdit(); if (main && !main.closed) main.postMessage({ cad: 'go', n: k }, '*'); else render(k); };
+  addEventListener('message', e => { const d = e.data || {}; if (d.cad === 'slide') render(d.n); if (d.cad === 'pvready') { pv(fCur, n); pv(fNext, Math.min(N - 1, n + 1)); } });
+  // timer
+  let t0 = 0, acc = 0, paused = false;
+  function startT() { t0 = Date.now(); paused = false; $('psStart').textContent = '❚❚'; }
+  $('psStart').onclick = () => { if (t0) { acc += Date.now() - t0; t0 = 0; paused = true; $('psStart').textContent = '▶'; } else startT(); };
+  $('psReset').onclick = () => { acc = 0; t0 = 0; paused = true; $('psStart').textContent = '▶'; };
+  setInterval(() => {
+    const ms = acc + (t0 ? Date.now() - t0 : 0), m = Math.floor(ms / 60000), sx = Math.floor(ms / 1000) % 60;
+    $('psTime').textContent = String(m).padStart(2, '0') + ':' + String(sx).padStart(2, '0');
+    $('psClock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    $('psConn').textContent = main && !main.closed ? '● Connected to the presentation window' : '○ Not connected — open this view with the S key from the presentation';
+    $('psConn').className = 'conn' + (main && !main.closed ? ' on' : '');
+  }, 500);
+  // font size
+  const setFs = v => { fs = Math.max(16, Math.min(60, v)); nt.style.fontSize = fs + 'px'; try { localStorage.setItem('cadNoteFs', fs); } catch (e) {} };
+  $('psMinus').onclick = () => setFs(fs - 2); $('psPlus').onclick = () => setFs(fs + 2);
+  // editing
+  function saveEdit() { try { localStorage.setItem('cadNote' + n, nt.innerHTML); $('psSaved').textContent = 'Saved on this computer'; } catch (e) { $('psSaved').textContent = 'Could not save'; } }
+  $('psEdit').onclick = () => {
+    edit = !edit; nt.contentEditable = edit; ui.classList.toggle('editing', edit);
+    $('psEdit').textContent = edit ? 'Done editing' : 'Edit script';
+    if (edit) nt.focus(); else saveEdit();
+  };
+  nt.addEventListener('input', () => { if (edit) saveEdit(); });
+  $('psRestore').onclick = () => { try { localStorage.removeItem('cadNote' + n); } catch (e) {} nt.innerHTML = notesOf(n); $('psSaved').textContent = 'Original script restored'; };
+  $('psPrint').onclick = () => {
+    $('psPrintAll').innerHTML = '<h1>Speaker script — ' + document.title.replace('Speaker view — ', '') + '</h1>' +
+      slides.map((s, i) => `<div class="pp"><h2><span>${i + 1}</span>${titleOf(s).replace(/</g, '&lt;')}</h2>${notesOf(i)}</div>`).join('');
+    window.print();
+  };
+  $('psPrev').onclick = () => send(n - 1); $('psNext').onclick = () => send(n + 1);
+  addEventListener('keydown', e => {
+    if (e.target.isContentEditable || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); send(n + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); send(n - 1); }
+    else if (k === 'Home') send(0); else if (k === 'End') send(N - 1);
+    else if (k === 'b' || k === 'B' || k === '.') { if (main && !main.closed) main.postMessage({ cad: 'black' }, '*'); }
+  });
+  render(0);
+  if (main) main.postMessage({ cad: 'hello' }, '*');
+}
 
 /* ---------- ECG path ---------- */
 function ecgPath(w, y, step, start) {
@@ -1359,7 +1575,7 @@ const FX = {
     this.c.width = 1920; this.c.height = 1080; this.c.className = 'fx'; this.x = this.c.getContext('2d');
     for (let i = 0; i < 85; i++) this.p.push({ x: Math.random() * 1920, y: Math.random() * 1080, vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45, r: Math.random() * 2.2 + .6, h: Math.random() < .18 });
   },
-  attach(host) { host.insertBefore(this.c, host.querySelector('.shade')); if (!this.on) { this.on = true; requestAnimationFrame(() => this.loop()); } },
+  attach(host) { if (MODE === 'pv') return; host.insertBefore(this.c, host.querySelector('.shade')); if (!this.on) { this.on = true; requestAnimationFrame(() => this.loop()); } },
   stop() { this.on = false; },
   loop() {
     if (!this.on) return;
@@ -1390,6 +1606,7 @@ FX.init();
 function runCounts(s) {
   s.querySelectorAll('.count').forEach(el => {
     const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), delay = parseFloat(el.dataset.delay || 0) * 1000, dur = 1600;
+    if (MODE === 'pv') { el.textContent = to.toFixed(dec); return; }
     el.textContent = (0).toFixed(dec);
     clearTimeout(el._t); cancelAnimationFrame(el._r);
     el._t = setTimeout(() => {
@@ -1424,7 +1641,11 @@ function go(n, instant) {
   cur = n;
   prog.style.width = ((n + 1) / N * 100) + '%';
   cnt.textContent = `${n + 1} / ${N}`;
-  history.replaceState(null, '', '#' + (n + 1));
+  if (MODE === 'main') {
+    history.replaceState(null, '', '#' + (n + 1));
+    if (spk && !spk.closed) spk.postMessage({ cad: 'slide', n }, '*');
+    if (drawerOn) fillDrawer();
+  }
 }
 const next = () => go(cur + 1), prev = () => go(cur - 1);
 
@@ -1464,10 +1685,12 @@ addEventListener('keydown', e => {
   if (/^[0-9]$/.test(k)) { buf += k; jump.textContent = 'Go to ' + buf; jump.style.display = 'block'; clearTimeout(bufT); bufT = setTimeout(() => { buf = ''; jump.style.display = 'none'; }, 2500); return; }
   if (k === 'Enter' && buf) { const n = parseInt(buf, 10) - 1; buf = ''; jump.style.display = 'none'; if (overview) setOverview(false); go(n); return; }
   switch (k) {
-    case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': case 'n':
+    case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter':
       e.preventDefault(); if (overview) setOverview(false); else next(); break;
     case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': case 'p':
       e.preventDefault(); if (!overview) prev(); break;
+    case 'n': case 'N': toggleDrawer(); break;
+    case 's': case 'S': openSpeaker(); break;
     case 'Home': go(0); break;
     case 'End': go(N - 1); break;
     case 'f': case 'F': toggleFs(); break;
@@ -1522,10 +1745,41 @@ if (touch || Math.min(screen.width, screen.height) < 820) { document.body.classL
 if (!document.documentElement.requestFullscreen) document.body.classList.add('nofs');
 document.getElementById('rot').onclick = () => document.body.classList.add('rotok');
 addEventListener('orientationchange', () => setTimeout(fit, 300));
+/* ---------- speaker view link + notes drawer ---------- */
+var spk = null, drawerOn = false;
+const toast = document.getElementById('toast');
+function say(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => toast.classList.remove('on'), 4200); }
+function openSpeaker() {
+  let w = null;
+  try { w = window.open(BASE + '#presenter', 'cadSpeakerView', 'width=1400,height=860'); } catch (e) {}
+  if (!w) { say('The speaker view opens in a new window: allow pop-ups, or open the downloaded file on a laptop. Press N to see the script here.'); return; }
+  spk = w;
+  say('Speaker view opened — drag that window to your laptop screen and keep this one on the projector.');
+}
+addEventListener('message', e => {
+  const d = e.data || {};
+  if (MODE === 'pv' && d.cad === 'pv') { go(d.n, true); return; }
+  if (MODE !== 'main') return;
+  if (d.cad === 'go') go(d.n);
+  if (d.cad === 'hello') { spk = e.source; spk.postMessage({ cad: 'slide', n: cur }, '*'); }
+  if (d.cad === 'black') { const b = document.getElementById('blk'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
+});
+const drawer = document.getElementById('drawer'), drBody = document.getElementById('drBody');
+let drFs = 22;
+function fillDrawer() { drBody.innerHTML = notesOf(cur); drBody.style.fontSize = drFs + 'px'; drBody.scrollTop = 0; document.getElementById('drN').textContent = `Slide ${cur + 1} / ${N} · ${titleOf(slides[cur])}`; }
+function toggleDrawer() { drawerOn = !drawerOn; drawer.classList.toggle('on', drawerOn); if (drawerOn) fillDrawer(); }
+document.getElementById('drClose').onclick = toggleDrawer;
+document.getElementById('drMinus').onclick = () => { drFs = Math.max(14, drFs - 2); fillDrawer(); };
+document.getElementById('drPlus').onclick = () => { drFs = Math.min(44, drFs + 2); fillDrawer(); };
+drawer.addEventListener('click', e => e.stopPropagation());
+document.getElementById('bNotes').onclick = toggleDrawer;
+document.getElementById('bSpk').onclick = openSpeaker;
+
 /* start */
 autoFit();
-const h = parseInt(location.hash.slice(1), 10);
+const h = parseInt(location.hash.replace(/^#pv/, '#').slice(1), 10);
 go(isNaN(h) ? 0 : h - 1, true);
+if (MODE === 'pv' && window.parent !== window) window.parent.postMessage({ cad: 'pvready' }, '*');
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { autoFit(); document.body.classList.add('ready'); });
 addEventListener('load', autoFit);
 })();
