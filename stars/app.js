@@ -3,7 +3,7 @@ const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { start } = CONFIG;
 const two = n => String(n).padStart(2, '0');
-const CODE = two(start.day) + two(start.month) + start.year;
+const CODE = `${start.day}${start.month}${start.year}`;
 const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
 const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
 
@@ -11,8 +11,8 @@ document.querySelectorAll('[data-t]').forEach(e => { e.textContent = CONFIG[e.da
 
 /* ───── المجرّة (WebGL) ───── */
 let W = 0, H = 0, DPR = 1;
-const view = { x: .5, y: .13, r: .5, a: .9 };      // الموضع الحالي (نسبة من الشاشة)
-let stage = 'lock';
+const view = { x: .5, y: .3, r: .7, a: 1 };      // الموضع الحالي (نسبة من الشاشة)
+let stage = 'wait';
 
 const galaxy = (() => {
   const cv = $('galaxy');
@@ -47,15 +47,15 @@ const galaxy = (() => {
   }
   const gauss = () => (rnd() + rnd() + rnd() + rnd() - 2) / 2;
   const mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
-  const gold = [1, .78, .47], rust = [.62, .33, .24], blue = [.5, .53, .68];
+  const gold = [1, .36, .32], rust = [.62, .14, .17], blue = [.62, .42, .5];
   const G = [], B = [];
   for (let i = 0; i < 260; i++) {                  // غبار ناعم
     const r = Math.abs(gauss()) * 1.35, k = Math.min(1, r / .5);
-    G.push(r, rnd(6.283), rnd(150, 60), rnd(), ...mix([.62, .43, .26], [.34, .2, .22], k), k < .35 ? .036 : .046);
+    G.push(r, rnd(6.283), rnd(150, 60), rnd(), ...mix([.66, .15, .15], [.38, .1, .14], k), k < .35 ? .036 : .046);
   }
   for (let i = 0; i < 4200; i++) {                 // القلب الذهبي
     const r = Math.pow(rnd(), 1.15) * .5 * rnd(1, .35);
-    G.push(r, rnd(6.283), rnd(3.4, 1.5), rnd(), ...mix([1, .9, .72], [.95, .74, .5], r * 2.5), rnd(.8, .2) * (1 - r * 1.35));
+    G.push(r, rnd(6.283), rnd(3.4, 1.5), rnd(), ...mix([1, .72, .66], [.98, .32, .3], r * 2.5), rnd(.8, .2) * (1 - r * 1.35));
   }
   for (let i = 0; i < 7000; i++) {                 // الأذرع والحلقات
     const r = .14 + Math.pow(rnd(), .8) * 1.05, arm = i % 3 * 2.094;
@@ -90,6 +90,7 @@ const galaxy = (() => {
 
 const anchor = el => { const b = el.getBoundingClientRect(); return { x: (b.left + b.width / 2) / W, y: (b.top + b.height / 2) / H }; };
 const stages = {
+  wait: () => ({ x: .5, y: .3, r: .7, a: 1 }),
   lock: () => ({ x: .5, y: .13, r: .5, a: .9 }),
   hero: () => ({ x: .5, y: .76 - scrollY / H * .35, r: .74, a: 1 }),
   counter: () => ({ ...anchor($('orbit')), r: .72, a: 1 }),
@@ -101,7 +102,7 @@ const stages = {
 /* ───── الألعاب النارية ───── */
 const sx = $('sparks').getContext('2d');
 let rockets = [], sparks = [], text = null;
-const palette = ['255,240,205', '255,214,146', '240,190,130', '255,250,240'];
+const palette = ['255,205,198', '255,96,88', '232,48,56', '255,238,234'];
 function burst(x, y, n, power, fade = 1) {
   for (let i = 0; i < n; i++) {
     const a = rnd(6.283), v = power * Math.sqrt(rnd(1, .25));
@@ -132,13 +133,13 @@ function formText(el, x, y) {
 }
 const out = k => 1 - (1 - k) ** 3, io = k => k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2, cl = k => Math.max(0, Math.min(1, k));
 
-function drawSparks(dt) {
+function drawSparks(dt, real) {
   sx.clearRect(0, 0, W, H);
   if (!rockets.length && !sparks.length && !text) return;
   sx.globalCompositeOperation = 'lighter'; sx.lineCap = 'round';
   rockets = rockets.filter(r => {
     r.age += dt; const k = out(cl(r.age / r.dur)), y = r.y0 + (r.y - r.y0) * k, len = 70 * (1 - k) + 8;
-    const g = sx.createLinearGradient(0, y, 0, y + len); g.addColorStop(0, 'rgba(255,246,225,.95)'); g.addColorStop(1, 'rgba(255,220,160,0)');
+    const g = sx.createLinearGradient(0, y, 0, y + len); g.addColorStop(0, 'rgba(255,232,226,.95)'); g.addColorStop(1, 'rgba(255,80,70,0)');
     sx.strokeStyle = g; sx.lineWidth = 1.6; sx.beginPath(); sx.moveTo(r.x, y); sx.lineTo(r.x, y + len); sx.stroke();
     if (r.age < r.dur) return true;
     r.onTop(); return false;
@@ -150,8 +151,9 @@ function drawSparks(dt) {
     sx.beginPath(); sx.moveTo(s.x, s.y); sx.lineTo(s.x - s.vx * .06, s.y - s.vy * .06 - .5); sx.stroke();
     return true;
   });
+  if (text && scrollY > H * .08) text = null;         // لا تبقى الشرارات فوق المشاهد التالية
   if (text) {
-    text.age += dt; const T = text.age, fade = 1 - cl((T - 3.1) / .9);
+    text.age += real; const T = text.age, fade = 1 - cl((T - 3.1) / .9);
     for (const p of text.p) {
       const a = out(cl(T / 1)), k = io(cl((T - .75 - p.d) / 1.35)), bend = Math.sin(k * 3.1416) * p.w * 3;
       const x0 = text.x + (p.ex - text.x) * a, y0 = text.y + (p.ey - text.y) * a + 10 * a * (1 - k);
@@ -203,15 +205,45 @@ $('sound').onclick = () => {
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden) ac?.suspend(); else ac?.resume(); });
 
+/* ───── العدّ التنازلي: الموقع مقفول لين يوصل الموعد ───── */
+{
+  let target = CONFIG.testSeconds ? Date.now() + CONFIG.testSeconds * 1000 : Date.parse(CONFIG.openAt), off = 0, synced = false;
+  const show = left => {
+    const s = Math.max(0, Math.ceil(left / 1000)), d = Math.floor(s / 86400);
+    $('wdBox').hidden = !d; $('wd').textContent = d;
+    $('wh').textContent = two(Math.floor(s / 3600) % 24); $('wm').textContent = two(Math.floor(s / 60) % 60); $('ws').textContent = two(s % 60);
+  };
+  const tick = () => {
+    const left = target - (Date.now() + off);
+    if (left > 0 || !synced) { show(left); if (left > 0) $('wait').classList.add('on'); setTimeout(tick, left > 0 ? Math.min(250, left + 5) : 50); return; }
+    const live = $('wait').classList.contains('on'), reveal = () => { $('wait').hidden = true; $('lock').hidden = false; stage = 'lock'; };
+    show(0);
+    if (!live) { reveal(); return; }                 // فتح الموقع بعد الموعد
+    $('wait').classList.add('gone');
+    if (!calm) for (const [x, y, n] of [[.5, .3, 220], [.2, .22, 90], [.8, .2, 90]]) burst(W * x, H * y, n, 420);
+    setTimeout(reveal, calm ? 0 : 1100);
+  };
+  // ساعة السيرفر، باش ما يفتحش بدري لو ساعة الهاتف غلط
+  const sync = CONFIG.testSeconds ? Promise.resolve() : Promise.race([
+    fetch(`${location.pathname}?t=${Date.now()}`, { method: 'HEAD', cache: 'no-store' }).then(r => {
+      const d = Date.parse(r.headers.get('date')); if (d && Math.abs(d - Date.now()) > 5000) off = d - Date.now();
+    }).catch(() => {}),
+    new Promise(r => setTimeout(r, 2500)),
+  ]);
+  sync.then(() => { synced = true; });
+  setTimeout(tick);
+}
+
 /* ───── القفل ───── */
 let typed = '', busy = false;
-$('slots').innerHTML = '<i>·</i>'.repeat(8);
+$('slots').innerHTML = '<i>·</i>'.repeat(CODE.length);
+for (const n of [`${start.day}`.length, `${start.day}${start.month}`.length]) $('slots').children[n - 1].classList.add('gap');  // فراغ بعد اليوم وبعد الشهر
 const paint = () => [...$('slots').children].forEach((e, i) => { e.textContent = typed[i] ?? '·'; e.classList.toggle('on', i < typed.length); });
 async function press(k) {
   if (busy) return;
   if (k === 'del') typed = typed.slice(0, -1); else typed += k;
   paint();
-  if (typed.length < 8) return;
+  if (typed.length < CODE.length) return;
   busy = true;
   if (typed === CODE) { startAudio(); open(); return; }
   $('slots').classList.add('bad'); $('lockHint').textContent = CONFIG.lockWrong;
@@ -224,7 +256,7 @@ for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del']) {
   if (k) b.onclick = () => press(k);
   $('keys').append(b);
 }
-addEventListener('keydown', e => { if (stage !== 'lock') return; if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('del'); });
+addEventListener('keydown', e => { if (stage !== 'lock' || $('lock').hidden) return; if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('del'); });
 
 /* ───── مشهد الافتتاح ───── */
 async function open() {
@@ -329,7 +361,7 @@ for (const [cls, s] of [['lead', CONFIG.letterLead], ...CONFIG.letter.map(s => [
     let L = .5 + sea * .45 + (fbm(u * 9, v * 9, 3) - .44) * .3;
     for (const [a, b, r] of holes) { const e = Math.hypot(u - a, v - b) / r; if (e < 1.25) L += e < .85 ? -.06 + (u - a + v - b) / r * .07 : .07 * (1 - Math.abs(e - 1) * 4); }
     L *= .5 + .5 * Math.min(1, z * 1.35);
-    const i = (y * N + x) * 4; im.data[i] = 236 * L; im.data[i + 1] = 218 * L; im.data[i + 2] = 184 * L; im.data[i + 3] = 255;
+    const i = (y * N + x) * 4; im.data[i] = 240 * L; im.data[i + 1] = 176 * L; im.data[i + 2] = 168 * L; im.data[i + 3] = 255;
   }
   g.putImageData(im, 0, 0);
 }
@@ -394,14 +426,14 @@ addEventListener('resize', resize); resize();
 const sections = [...document.querySelectorAll('section')];
 let last = performance.now(), sy = 0;
 function frame(now) {
-  const dt = Math.min(.05, Math.max(.001, (now - last) / 1000)); last = now;
+  const real = Math.max(.001, (now - last) / 1000), dt = Math.min(.05, real); last = now;
   if (!document.body.classList.contains('locked')) for (const s of sections) { const b = s.getBoundingClientRect(); if (b.top < innerHeight * .6 && b.bottom > innerHeight * .6) stage = s.id; }
   const dy = scrollY - sy; sy = scrollY;
   if (stage === 'counter' || stage === 'stars' || stage === 'song') view.y -= dy / H;   // تلتصق بالعنصر أثناء التمرير
   const to = stages[stage](), k = calm ? 1 : 1 - Math.exp(-dt * 2.6);
   for (const n in view) view[n] += (to[n] - view[n]) * k;
   const a = new Date(), sec = a.getSeconds() + a.getMilliseconds() / 1000; $('hand').setAttribute('transform', `rotate(${sec * 6})`);
-  galaxy.draw(calm ? 20 : now / 1000); drawSparks(dt);
+  galaxy.draw(calm ? 20 : now / 1000); drawSparks(dt, Math.min(.25, real));
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

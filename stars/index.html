@@ -1,20 +1,21 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" style="background:#080505;color-scheme:dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>في شي ينتظرك بين النجوم</title>
-<meta name="claude:search" content="An interactive Arabic new-year love message set in a dark golden galaxy. Enter a date code, watch fireworks form the date, then scroll through a together-since counter, a letter, a heart drawn from stars and a song player.">
+<meta name="claude:search" content="An interactive Arabic new-year love message set in a dark red galaxy. It stays closed behind a countdown until midnight. Enter a date code, watch fireworks form the date, then scroll through a together-since counter, a letter, a heart drawn from stars and a song player.">
 <meta name="description" content="رسالة السنة الجديدة وصلتك">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070508">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080505">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta property="og:title" content="في شي ينتظرك بين النجوم">
 <meta property="og:description" content="رسالة السنة الجديدة وصلتك">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://selwanesmail.github.io/webcraft-city/stars/preview.jpg">
+<meta property="og:image" content="https://stars-beta-five.vercel.app/preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath fill='%23f3cd8b' d='M0-9Q1-1 9 0 1 1 0 9-1 1-9 0-1-1 0-9'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath fill='%23fa5e69' d='M0-9Q1-1 9 0 1 1 0 9-1 1-9 0-1-1 0-9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
@@ -25,7 +26,18 @@
   <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5z"/><path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="off" d="m15.5 9.5 5 5m0-5-5 5"/></svg>
 </button>
 
-<div id="lock">
+<div id="wait">
+  <h1 data-t="waitTitle"></h1>
+  <div id="clock" dir="ltr" role="timer">
+    <div id="wdBox" hidden><b id="wd"></b><span>يوم</span></div>
+    <div><b id="wh"></b><span>ساعة</span></div>
+    <div><b id="wm"></b><span>دقيقة</span></div>
+    <div><b id="ws"></b><span>ثانية</span></div>
+  </div>
+  <p class="hint" data-t="waitHint"></p>
+</div>
+
+<div id="lock" hidden>
   <h1 data-t="lockTitle"></h1>
   <p id="lockHint" class="hint" data-t="lockHint" role="status"></p>
   <div id="slots" dir="ltr" role="img" aria-label="خانات الرمز"></div>
@@ -38,7 +50,7 @@
       <h1 id="date" dir="ltr" data-t="heroDate"></h1>
       <p id="greet" data-t="heroGreeting"></p>
     </div>
-    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>
+    <div class="arrow"><span data-t="heroScroll"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></div>
   </section>
 
   <section id="counter">
@@ -46,9 +58,9 @@
     <p class="since reveal"><span data-t="counterSince"></span> <bdi id="since"></bdi></p>
     <div class="orbit reveal" id="orbit">
       <svg viewBox="-100 -100 200 200" aria-hidden="true">
-        <defs><linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="-55" y1="-79.5" x2="0" y2="-96"><stop stop-color="#e9bd78" stop-opacity="0"/><stop offset="1" stop-color="#ffe2ae"/></linearGradient></defs>
+        <defs><linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="-55" y1="-79.5" x2="0" y2="-96"><stop stop-color="#ee4f5a" stop-opacity="0"/><stop offset="1" stop-color="#ff838b"/></linearGradient></defs>
         <circle r="96" class="ring"/>
-        <g id="hand"><path d="M-55-78.7A96 96 0 0 1 0-96" fill="none" stroke="url(#tail)" stroke-width="1.2"/><circle cy="-96" r="3.2" fill="#fff6e2"/></g>
+        <g id="hand"><path d="M-55-78.7A96 96 0 0 1 0-96" fill="none" stroke="url(#tail)" stroke-width="1.2"/><circle cy="-96" r="3.2" fill="#ffe2e4"/></g>
       </svg>
       <div class="days"><b id="cd"></b><span id="cdl">يوم</span></div>
       <div class="bub h"><b id="ch"></b><span>ساعة</span></div>
