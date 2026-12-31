@@ -207,7 +207,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) ac?.s
 
 /* ───── العدّ التنازلي: الموقع مقفول لين يوصل الموعد ───── */
 {
-  let target = CONFIG.testSeconds ? Date.now() + CONFIG.testSeconds * 1000 : Date.parse(CONFIG.openAt), off = 0, synced = false;
+  const skip = new URLSearchParams(location.search).get('try') === CONFIG.tryKey;   // رابط التجربة يتجاوز العدّاد
+  let target = skip ? 0 : CONFIG.testSeconds ? Date.now() + CONFIG.testSeconds * 1000 : Date.parse(CONFIG.openAt), off = 0, synced = false;
   const show = left => {
     const s = Math.max(0, Math.ceil(left / 1000)), d = Math.floor(s / 86400);
     $('wdBox').hidden = !d; $('wd').textContent = d;
@@ -224,7 +225,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) ac?.s
     setTimeout(reveal, calm ? 0 : 1100);
   };
   // ساعة السيرفر، باش ما يفتحش بدري لو ساعة الهاتف غلط
-  const sync = CONFIG.testSeconds ? Promise.resolve() : Promise.race([
+  const sync = skip || CONFIG.testSeconds ? Promise.resolve() : Promise.race([
     fetch(`${location.pathname}?t=${Date.now()}`, { method: 'HEAD', cache: 'no-store' }).then(r => {
       const d = Date.parse(r.headers.get('date')); if (d && Math.abs(d - Date.now()) > 5000) off = d - Date.now();
     }).catch(() => {}),
